@@ -14,11 +14,15 @@ import {
   saveSearchResults,
   loadSearchResults,
   hashProfile,
+  loadAIConsent,
+  saveAIConsent,
 } from "@/lib/storage";
 import { rankTrials } from "@/lib/ranking";
 import { resolveZip } from "@/lib/eligibility";
 import { ProfileWizard } from "@/components/profile/ProfileWizard";
 import { ResultsPanel } from "@/components/results/ResultsPanel";
+import { AIConsent } from "@/components/AIConsent";
+import { PersonalInfoWarning } from "@/components/PersonalInfoWarning";
 import { Card, CardContent } from "@/components/ui/card";
 
 type View = "wizard" | "results";
@@ -35,6 +39,7 @@ export default function SearchPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [loadingMessage, setLoadingMessage] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [aiConsent, setAIConsent] = useState(false);
   const [savedFlash, setSavedFlash] = useState(false);
   const [newNctIds, setNewNctIds] = useState<Set<string>>(new Set());
   const [lastSearchedAt, setLastSearchedAt] = useState<string | null>(null);
@@ -49,7 +54,13 @@ export default function SearchPage() {
     setProfiles(all.length > 0 ? all : [active]);
     profileRef.current = active;
     setProfile(active);
+    setAIConsent(loadAIConsent());
   }, []);
+
+  function updateAIConsent(agreed: boolean) {
+    saveAIConsent(agreed);
+    setAIConsent(agreed);
+  }
 
   function updateProfile(p: UserProfile) {
     profileRef.current = p;
@@ -116,7 +127,9 @@ export default function SearchPage() {
       // ── Cache check ───────────────────────────────────────────────────────────
       // If nothing in the profile changed and results are < 24h old, skip the
       // full search and return cached results immediately.
-      const profileHash = hashProfile(p);
+      // Every search passes through here, so this is the one place consent is read.
+      const useAI = loadAIConsent();
+      const profileHash = `${hashProfile(p)}-${useAI ? "ai" : "basic"}`;
       const cached = loadSearchResults(p.id, profileHash);
       if (cached) {
         const snap = loadTrialSnapshot(p.condition);
@@ -136,14 +149,14 @@ export default function SearchPage() {
       }
 
       // ── Step 1: AI query enrichment ──────────────────────────────────────────
-      setLoadingMessage("Clifton is understanding your condition…");
       let searchCondition = condition;
       let aiSynonyms: string[] = [];
-      try {
+      if (useAI) try {
+        setLoadingMessage("Clifton is understanding your condition…");
         const enrichRes = await fetch("/api/ai", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "enrich-query", condition }),
+          body: JSON.stringify({ action: "enrich-query", aiConsent: true, condition }),
         });
         if (enrichRes.ok) {
           const enriched = await enrichRes.json();
@@ -189,7 +202,7 @@ export default function SearchPage() {
         throw new Error(err.error ?? "Failed to fetch trials");
       }
       const data = await res.json();
-      let studies: CTGStudy[] = (data.studies ?? []) as CTGStudy[];
+      const studies: CTGStudy[] = (data.studies ?? []) as CTGStudy[];
 
       // Dual-fetch: if AI normalized the condition, also fetch with the original
       // user input as a separate CTG query and merge. CTG's query.cond changes
@@ -226,9 +239,9 @@ export default function SearchPage() {
 
       // ── Step 4: AI trial scoring (batched parallel) ──────────────────────────
       // Split all trials into batches of AI_BATCH_SIZE and fire them in parallel.
-      setLoadingMessage("Clifton is scoring and matching trials…");
+      if (useAI) setLoadingMessage("Clifton is scoring and matching trials…");
       let aiScores: Map<string, AITrialScore> | undefined;
-      if (studies.length > 0) {
+      if (useAI && studies.length > 0) {
         try {
           type StudyShape = {
             protocolSection: {
@@ -282,6 +295,7 @@ export default function SearchPage() {
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
                   action: "score-trials",
+                  aiConsent: true,
                   profile: profilePayload,
                   trials: batch,
                 }),
@@ -371,6 +385,8 @@ export default function SearchPage() {
             )}
           </div>
 
+          <PersonalInfoWarning />
+
           <Card>
             <CardContent className="pt-6">
               <ProfileWizard
@@ -393,10 +409,10 @@ export default function SearchPage() {
             </div>
           )}
 
+          <AIConsent agreed={aiConsent} onChange={updateAIConsent} />
+
           <p className="text-xs text-muted-foreground/60 text-center px-2">
-            Health data you enter (age, conditions, medications) is sent to third-party AI providers, which may keep it and use it to improve their products.
-            Do not include names or any personally identifying information.
-            AI can make mistakes — always verify results with your doctor or trial coordinator.
+            Clifton can make mistakes, with or without AI. Always verify results with your doctor or trial coordinator.
           </p>
         </div>
       ) : (
@@ -418,6 +434,11 @@ export default function SearchPage() {
             updateProfile({ ...profile, starredTrials: { ...profile.starredTrials, [conditionKey]: next } });
           }}
           onRefine={() => setView("wizard")}
+          aiConsent={aiConsent}
+          onAgreeToAI={() => {
+            updateAIConsent(true);
+            handleSearch();
+          }}
         />
       )}
     </div>

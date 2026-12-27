@@ -19,9 +19,10 @@ export default function PrivacyPage() {
 
       <div className="p-4 rounded-lg border border-green-200 bg-green-50 dark:border-green-900 dark:bg-green-900/20 text-green-900 dark:text-green-200 font-medium">
         Short version: <strong>Clifton has no accounts and does not keep a copy of your profile.</strong>{" "}
-        It is saved in your own browser. When you run a search, the health details you entered
-        pass through Clifton&apos;s server to outside AI companies, which may keep them and use
-        them to improve their products. Clifton does not ask for your name, so please do not
+        It is saved in your own browser. AI matching is optional. If you agree to it, the health
+        details you entered pass through Clifton&apos;s server to outside AI companies, which may
+        keep them and use them to improve their products. If you do not agree, nothing is sent to
+        AI companies. Clifton does not ask for your name, so please do not
         enter it or anything else that identifies you.
       </div>
 
@@ -68,13 +69,15 @@ export default function PrivacyPage() {
         </p>
         <ul className="list-disc list-inside space-y-2 text-muted-foreground pl-2">
           <li>
-            <strong>Third-party AI provider</strong> — to improve search quality and generate trial
-            summaries, the following profile fields are sent to an external AI API:
+            <strong>Third-party AI provider (only if you agree)</strong> — AI matching is off until
+            you agree to it on the search page, and you can turn it off there at any time for future
+            searches. Without it, Clifton uses its built-in rules. If you agree, the following profile fields are sent to an external AI API:
             condition, age, sex, comorbidities, current medications, recent procedures, free-text
             notes, and preferences (dealbreakers / must-haves). <strong>Clifton does not ask for
             your name or contact information, but anything you type into these fields is sent as
-            written.</strong> Do not enter information that could identify you (full name, address,
-            insurance ID, etc.). Clifton automatically chooses among free AI models from different
+            written.</strong> Do not enter information that identifies anyone, such as names, Social Security
+            numbers, birth dates, addresses, phone numbers, email addresses, or insurance or
+            medical record numbers. Clifton automatically chooses among free AI models from different
             companies, so the provider can change between searches, and one search may use more
             than one. Requests go either to Google or through OpenRouter, which passes them to the
             company running the model. Clifton uses free AI services. Google says it uses content sent
@@ -188,7 +191,7 @@ export default function PrivacyPage() {
           If the way data is handled changes, we will update this page and its date. In December
           2026 we corrected this page to disclose the visit and speed measurement described above,
           which earlier versions wrongly said Clifton did not use. We also added details about how
-          AI providers may use what you enter.
+          AI providers may use what you enter, and made AI matching optional.
         </p>
       </section>
 

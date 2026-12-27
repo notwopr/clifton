@@ -30,7 +30,7 @@ It was built because searching ClinicalTrials.gov manually — filtering, readin
 - **New trial detection** — on each re-search, trials that weren't present last time are highlighted with a NEW badge
 - **24-hour results cache** — results are cached locally; re-searching within 24h with an unchanged profile returns instantly without hitting the API
 - **Export** — star your top trials, then export as PDF (print), `.txt`, CSV, or copy to clipboard
-- **No account** — your profile is saved in your browser, not on a server; the health details in it are sent to AI providers when you search
+- **No account** — your profile is saved in your browser, not on a server; the health details in it are sent to AI providers only if you agree to AI matching
 - **Dark / light mode** — toggle in the top-right corner; preference is saved locally
 - **Free and open source** — MIT license
 
@@ -138,7 +138,7 @@ public/
 
 1. User fills in profile (saved to `localStorage` on every change)
 2. On search: check 24h results cache — if profile unchanged and cache fresh, return immediately
-3. Otherwise: zip → lat/lon via zippopotam.us; AI normalizes condition + expands synonyms
+3. Otherwise (AI steps run only if the user has agreed; built-in rules are used if not): zip → lat/lon via zippopotam.us; AI normalizes condition + expands synonyms
 4. Fetch up to 500 recruiting interventional trials via `/api/trials`
 5. All trials batched in parallel to the AI for AI scoring (relevance, conflicts, summaries, hypotheses)
 6. Each study scored across three dimensions; AI scores boost (never reduce) deterministic scores
@@ -151,7 +151,7 @@ public/
 ## Privacy
 
 - Profile data and results are stored only in your browser's `localStorage`
-- Health data (age, conditions, medications, comorbidities) is sent to a third-party AI provider (Google, or a model host via OpenRouter) for scoring — Clifton does not ask for names or contact details. Free providers may retain it or train on it
+- Health data (age, conditions, medications, comorbidities) is sent, only if the user agrees, to a third-party AI provider (Google, or a model host via OpenRouter) for scoring — Clifton does not ask for names or contact details. Free providers may retain it or train on it
 - Search terms go to ClinicalTrials.gov, and the ZIP code goes to zippopotam.us
 - Vercel Web Analytics and Speed Insights measure visits and page speed; they do not receive the profile
 - Clifton sets no cookies

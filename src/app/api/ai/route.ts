@@ -63,6 +63,11 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const { action } = body;
 
+    // Never pass health details to an AI provider without the visitor's agreement.
+    if (body.aiConsent !== true) {
+      return NextResponse.json({ error: "AI consent required" }, { status: 403 });
+    }
+
     if (action === "enrich-query") {
       const result = await callWithFallback(
         await getModels(req),

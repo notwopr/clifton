@@ -18,7 +18,8 @@ export default function ModelPage() {
         </Link>
         <h1 className="text-2xl font-bold mt-4 mb-1">Which AI model is Clifton using?</h1>
         <p className="text-muted-foreground">
-          Clifton tests the free AI models available from different companies and picks one
+          AI matching is optional and used only if you agree to it on the search page. Clifton tests
+          the free AI models available from different companies and picks one
           automatically. This page updates whenever the test runs again.
         </p>
       </div>
@@ -46,7 +47,7 @@ export default function ModelPage() {
           </li>
           <li>
             If the top model is busy or gives an unusable answer, a backup model may handle some
-            or all of your search.
+            or all of your search. If none are available, Clifton uses its built-in rules.
           </li>
           <li>
             Always confirm eligibility with your doctor or the trial coordinator. See the{" "}

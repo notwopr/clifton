@@ -42,7 +42,8 @@ export default function TermsPage() {
         <p className="text-muted-foreground">
           Clifton is intended for adults aged 18 or older. If you enter information about someone
           else, make sure you have their permission or the authority to act for them. Do not enter
-          names or other details that identify anyone.
+          names, Social Security numbers, birth dates, contact details, insurance or medical record
+          numbers, or anything else that identifies someone.
         </p>
       </section>
 
@@ -50,8 +51,8 @@ export default function TermsPage() {
         <h2 className="font-semibold text-base">Not medical advice</h2>
         <p className="text-muted-foreground">
           Nothing on Clifton — including trial rankings, eligibility estimates, scoring, or
-          any other output — constitutes medical advice. The eligibility scoring combines
-          AI analysis with keyword matching and simplified rules. The AI sees only a shortened
+          any other output — constitutes medical advice. The eligibility scoring uses keyword
+          matching and simplified rules, plus AI analysis if you agree to it. The AI sees only a shortened
           version of each trial&apos;s criteria, so important requirements can be missed. Only a qualified physician or clinical
           investigator can determine whether a specific patient is eligible for a specific trial.
         </p>
@@ -60,6 +61,8 @@ export default function TermsPage() {
       <section className="space-y-2">
         <h2 className="font-semibold text-base">AI-generated content</h2>
         <p className="text-muted-foreground">
+          AI matching is optional and is used only if you agree to it. Without it, Clifton ranks
+          trials with its built-in rules, which are simpler and may miss more conflicts. With it,
           Clifton uses third-party AI models, chosen automatically, to normalize search queries, rank trials, and generate
           plain-English summaries and hypotheses. AI-generated content may contain errors,
           omissions, or hallucinations. The &ldquo;Why it might work&rdquo; hypothesis draws on
@@ -77,8 +80,8 @@ export default function TermsPage() {
       <section className="space-y-2">
         <h2 className="font-semibold text-base">Your information</h2>
         <p className="text-muted-foreground">
-          Running a search sends the health details you entered to outside AI providers, which may
-          keep and use them under their own terms. The{" "}
+          If you agree to AI matching, the health details you entered are sent to outside AI
+          providers, which may keep and use them under their own terms. The{" "}
           <Link href="/privacy" className="underline">Privacy Policy</Link> explains what is sent
           and where.
         </p>

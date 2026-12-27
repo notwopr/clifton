@@ -4,6 +4,7 @@ import type { UserPreferences, DeliveryMethod, ProcedureType, PreferenceLevel } 
 import { DELIVERY_METHOD_LABELS, PROCEDURE_LABELS } from "@/lib/types";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { PersonalInfoHint } from "@/components/PersonalInfoWarning";
 import { PrefCard, TriToggle } from "./pref-utils";
 
 interface Props {
@@ -63,6 +64,7 @@ export function StepPrefTreatment({ prefs, onChange }: Props) {
       </PrefCard>
 
       <PrefCard title="Anything Else">
+        <PersonalInfoHint />
         <div className="space-y-2">
           <Label htmlFor="mustHave">Must have (critical requirements)</Label>
           <Textarea

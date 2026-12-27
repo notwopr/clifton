@@ -5,6 +5,7 @@ import type { RankedTrial } from "@/lib/types";
 import { TrialCard } from "./TrialCard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { BasicResultsNotice } from "@/components/AIConsent";
 import { Separator } from "@/components/ui/separator";
 import { Input } from "@/components/ui/input";
 import {
@@ -27,6 +28,8 @@ interface Props {
   starredNctIds: string[];
   onToggleStar: (nctId: string) => void;
   onRefine: () => void;
+  aiConsent: boolean;
+  onAgreeToAI: () => void;
 }
 
 function formatCtgDate(dateStr: string): string {
@@ -142,7 +145,8 @@ function buildPrintHtml(favTrials: RankedTrial[], conditionLabel: string): strin
   </body></html>`;
 }
 
-export function ResultsPanel({ trials, totalFromApi, conditionLabel, searchQuery, newNctIds, lastSearchedAt, currentSearchedAt, starredNctIds, onToggleStar, onRefine }: Props) {
+export function ResultsPanel({ trials, totalFromApi, conditionLabel, searchQuery, newNctIds, lastSearchedAt, currentSearchedAt, starredNctIds, onToggleStar, onRefine, aiConsent, onAgreeToAI }: Props) {
+  const usedAI = trials.some((t) => t.extracted.aiSummary);
   const [showExcluded, setShowExcluded] = useState(false);
   const [showStarredOnly, setShowStarredOnly] = useState(false);
   const [showNewOnly, setShowNewOnly] = useState(false);
@@ -469,16 +473,20 @@ export function ResultsPanel({ trials, totalFromApi, conditionLabel, searchQuery
       </div>
 
       {/* AI notice */}
-      <div className="flex items-start gap-2 px-3 py-2 rounded-md bg-muted/40 border text-xs text-muted-foreground">
-        <Sparkles className="h-3.5 w-3.5 shrink-0 mt-0.5 text-primary/60" />
-        <span>
-          <span className="font-medium text-foreground">AI-enhanced results.</span>{" "}
-          Ranking, eligibility matching, and trial summaries use third-party AI models (<a href="/model" className="underline">see which one</a>).
-          The <span className="font-medium">&#34;Why it might work&#34;</span> section may draw on published research and prior trials beyond ClinicalTrials.gov.
-          AI can make mistakes — verify all information with your doctor or trial coordinator before making any decisions.
-          This is not medical advice.
-        </span>
-      </div>
+      {usedAI ? (
+        <div className="flex items-start gap-2 px-3 py-2 rounded-md bg-muted/40 border text-xs text-muted-foreground">
+          <Sparkles className="h-3.5 w-3.5 shrink-0 mt-0.5 text-primary/60" />
+          <span>
+            <span className="font-medium text-foreground">AI-enhanced results.</span>{" "}
+            Ranking, eligibility matching, and trial summaries use third-party AI models (<a href="/model" className="underline">see which one</a>).
+            The <span className="font-medium">&#34;Why it might work&#34;</span> section may draw on published research and prior trials beyond ClinicalTrials.gov.
+            AI can make mistakes — verify all information with your doctor or trial coordinator before making any decisions.
+            This is not medical advice.
+          </span>
+        </div>
+      ) : trials.length > 0 ? (
+        <BasicResultsNotice agreed={aiConsent} onAgree={onAgreeToAI} />
+      ) : null}
 
       {newNctIds.size > 0 && lastSearchedAt && (
         <div className="flex items-center gap-2 px-3 py-2 rounded-md bg-blue-50 border border-blue-200 text-sm text-blue-800 dark:bg-blue-900/20 dark:border-blue-900 dark:text-blue-200">

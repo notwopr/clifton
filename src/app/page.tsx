@@ -108,7 +108,7 @@ export default function Home() {
               {
                 icon: <Sparkles className="h-5 w-5" />,
                 title: "AI-powered matching",
-                desc: "AI normalizes condition spelling, understands synonyms and abbreviations, semantically detects conflicts with your comorbidities and medications, and generates plain-English summaries for every trial.",
+                desc: "Optional, and off until you agree. AI normalizes condition spelling, understands synonyms and abbreviations, semantically detects conflicts with your comorbidities and medications, and generates plain-English summaries for every trial.",
               },
               {
                 icon: <Brain className="h-5 w-5" />,
@@ -128,7 +128,7 @@ export default function Home() {
               {
                 icon: <Shield className="h-5 w-5" />,
                 title: "Private and transparent",
-                desc: "Your profile is saved only in your browser — no account, no emails, and no copy kept on our servers. When you search, the health details you entered are sent to third-party AI providers, which may keep them. Clifton is fully open source so you can verify exactly what it does.",
+                desc: "Your profile is saved only in your browser — no account, no emails, and no copy kept on our servers. If you agree to AI matching, the health details you entered are sent to third-party AI providers, which may keep them. Clifton is fully open source so you can verify exactly what it does.",
               },
               {
                 icon: <Share2 className="h-5 w-5" />,

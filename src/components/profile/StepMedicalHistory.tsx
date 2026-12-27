@@ -11,6 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { PersonalInfoHint } from "@/components/PersonalInfoWarning";
 import { TagInput } from "./TagInput";
 
 interface Props {
@@ -138,6 +139,7 @@ export function StepMedicalHistory({ profile, onChange }: Props) {
           placeholder="e.g. disease stage/severity, relevant test scores, mobility limitations, caregiver availability, unable to fast before appointments…"
           rows={4}
         />
+        <PersonalInfoHint />
         <p className="text-xs text-muted-foreground">
           Include anything that might appear in inclusion/exclusion criteria — disease stage,
           functional scores, physical limitations, lab values, etc.

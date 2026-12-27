@@ -5,6 +5,24 @@ import LZString from "lz-string";
 const PROFILES_KEY = "clifton_profiles";
 const ACTIVE_KEY = "clifton_active_profile";
 const LEGACY_KEY = "clifton_profile";
+// Change the version to ask everyone again if what is sent, or to whom, changes.
+const AI_CONSENT_KEY = "clifton_ai_consent_v1";
+
+// ─── AI consent ───────────────────────────────────────────────────────────────
+
+/** True only if the visitor has agreed to send their details to AI providers. */
+export function loadAIConsent(): boolean {
+  try {
+    return localStorage.getItem(AI_CONSENT_KEY) === "yes";
+  } catch {
+    return false;
+  }
+}
+
+export function saveAIConsent(agreed: boolean): void {
+  if (agreed) localStorage.setItem(AI_CONSENT_KEY, "yes");
+  else localStorage.removeItem(AI_CONSENT_KEY);
+}
 
 // ─── Multi-profile storage ────────────────────────────────────────────────────
 
