@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import type { UserProfile, RankedTrial, AITrialScore, CTGStudy } from "@/lib/types";
+import { AI_BATCH_SIZE } from "@/lib/ai-config";
 import {
   loadActiveProfile,
   loadAllProfiles,
@@ -224,10 +225,7 @@ export default function SearchPage() {
       }
 
       // ── Step 4: AI trial scoring (batched parallel) ──────────────────────────
-      // Split all trials into batches of 100 and fire them in parallel.
-      // Each batch completes in ~8-12s; running in parallel keeps total time
-      // under the 45s timeout even for 500 results.
-      const AI_BATCH_SIZE = 75;
+      // Split all trials into batches of AI_BATCH_SIZE and fire them in parallel.
       setLoadingMessage("Clifton is scoring and matching trials…");
       let aiScores: Map<string, AITrialScore> | undefined;
       if (studies.length > 0) {
@@ -396,7 +394,7 @@ export default function SearchPage() {
           )}
 
           <p className="text-xs text-muted-foreground/60 text-center px-2">
-            Health data you enter (age, conditions, medications) is sent to Google Gemini AI to improve matching accuracy.
+            Health data you enter (age, conditions, medications) is sent to a third-party AI provider, which may retain it, to improve matching accuracy.
             Do not include names or any personally identifying information.
             AI can make mistakes — always verify results with your doctor or trial coordinator.
           </p>

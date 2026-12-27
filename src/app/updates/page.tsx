@@ -8,6 +8,11 @@ export const metadata: Metadata = {
 
 const updates = [
   {
+    date: "December 26, 2026",
+    title: "Clifton now picks its own AI model",
+    body: "Clifton is no longer tied to one AI model or company. Every few days it looks up the free AI models available, tests them on a sample trial-matching task with known answers, and ranks them by accuracy among those fast enough to use. If the top model is busy or gives an unusable answer, Clifton tries the next one. The new AI Model page, linked at the bottom of the home page, shows the current choice, why it was chosen, how other models did, and a history of changes. Because the AI provider can now vary, we have also updated the Privacy page to explain where your search information may go.",
+  },
+  {
     date: "August 27, 2026",
     title: "AI model switched back to Gemini 2.5 Flash Lite",
     body: "The AI powering trial scoring and query enrichment has been switched from DeepSeek V4 Flash back to Google Gemini 2.5 Flash Lite. Results and behavior should be equivalent. If you notice anything unexpected, please open an issue on GitHub.",

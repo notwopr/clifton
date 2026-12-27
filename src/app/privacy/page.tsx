@@ -31,7 +31,7 @@ export default function PrivacyPage() {
           Clifton has no database, no user accounts, and no server that stores your
           information. There are no analytics trackers, no advertising cookies, and no
           third-party tracking scripts of any kind. However, when you run a search,
-          portions of your profile are transmitted to Google Gemini AI (see below).
+          portions of your profile are transmitted to a third-party AI provider (see below).
         </p>
       </section>
 
@@ -59,9 +59,12 @@ export default function PrivacyPage() {
             notes, and preferences (dealbreakers / must-haves). <strong>No name, contact
             information, or other identifying details are included.</strong> You use this feature
             at your own risk. Do not enter information that could identify you (full name, address,
-            insurance ID, etc.). The AI provider may process and retain this data in accordance with
-            their own terms. The specific provider in use is noted on the{" "}
-            <a href="/updates" className="underline">Updates</a> page.
+            insurance ID, etc.). Clifton automatically chooses among free AI models from different
+            companies, so the provider can change between searches, and one search may use more
+            than one. Requests go either to Google or through OpenRouter, which passes them to the
+            company running the model. Free AI services may keep what they receive and use it to
+            improve or train their models, in accordance with their own terms. The{" "}
+            <a href="/model" className="underline">AI Model</a> page shows the current first choice.
           </li>
           <li>
             <strong>ClinicalTrials.gov</strong> — your condition name and any additional keywords

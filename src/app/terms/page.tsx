@@ -51,7 +51,7 @@ export default function TermsPage() {
       <section className="space-y-2">
         <h2 className="font-semibold text-base">AI-generated content</h2>
         <p className="text-muted-foreground">
-          Clifton uses Google Gemini AI to normalize search queries, rank trials, and generate
+          Clifton uses third-party AI models, chosen automatically, to normalize search queries, rank trials, and generate
           plain-English summaries and hypotheses. AI-generated content may contain errors,
           omissions, or hallucinations. The &ldquo;Why it might work&rdquo; hypothesis draws on
           information beyond ClinicalTrials.gov (including published research and prior trial

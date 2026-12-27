@@ -473,7 +473,7 @@ export function ResultsPanel({ trials, totalFromApi, conditionLabel, searchQuery
         <Sparkles className="h-3.5 w-3.5 shrink-0 mt-0.5 text-primary/60" />
         <span>
           <span className="font-medium text-foreground">AI-enhanced results.</span>{" "}
-          Ranking, eligibility matching, and trial summaries use Google Gemini AI.
+          Ranking, eligibility matching, and trial summaries use third-party AI models (<a href="/model" className="underline">see which one</a>).
           The <span className="font-medium">&#34;Why it might work&#34;</span> section may draw on published research and prior trials beyond ClinicalTrials.gov.
           AI can make mistakes — verify all information with your doctor or trial coordinator before making any decisions.
           This is not medical advice.

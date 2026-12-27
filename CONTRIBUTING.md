@@ -55,12 +55,13 @@ npm run lint       # ESLint
 Create a `.env.local` file in the project root:
 
 ```
+OPENROUTER_API_KEY=your_key_here
 GOOGLE_AI_API_KEY=your_key_here
 ```
 
-Get a free key at [aistudio.google.com](https://aistudio.google.com). The free tier (Gemini 2.5 Flash Lite) is sufficient for local development. Without the key the app falls back to deterministic ranking — AI features (summaries, hypotheses, relevance scoring) will be disabled.
+Either key is enough. Get them free at [openrouter.ai/keys](https://openrouter.ai/keys) and [aistudio.google.com](https://aistudio.google.com) (use a Google project without billing). Without a key the app falls back to deterministic ranking — AI features (summaries, hypotheses, relevance scoring) will be disabled.
 
-The model is configured in `src/lib/ai-config.ts` (`AI_MODEL_ID` constant). Any Gemini model that supports JSON output mode can be substituted.
+The model is chosen automatically: `src/lib/model-selection.ts` finds free models and ranks them using the sample task in `src/lib/model-benchmark.ts`. `/api/model` caches the ranking and shows the current result. The dev server skips the benchmark and uses the built-in list in `src/lib/ai-config.ts`, to save the free daily allowance.
 
 ## Code style
 

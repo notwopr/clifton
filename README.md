@@ -4,7 +4,7 @@
 
 **Find and rank clinical trials — automatically matched to a patient's profile.**
 
-**Clifton** (**cli**nical trial si**ft**er) pulls every actively recruiting interventional trial from [ClinicalTrials.gov](https://clinicaltrials.gov) in real time, uses Google Gemini AI to normalize your condition, expand synonyms, and score each trial for relevance, eligibility, and fit — then ranks them by how well they match a specific patient: eligibility likelihood, odds of receiving active treatment, travel distance, procedural burden, and personal preferences.
+**Clifton** (**cli**nical trial si**ft**er) pulls every actively recruiting interventional trial from [ClinicalTrials.gov](https://clinicaltrials.gov) in real time, uses AI to normalize your condition, expand synonyms, and score each trial for relevance, eligibility, and fit — then ranks them by how well they match a specific patient: eligibility likelihood, odds of receiving active treatment, travel distance, procedural burden, and personal preferences.
 
 It was built because searching ClinicalTrials.gov manually — filtering, reading eligibility criteria, cross-referencing medications and comorbidities — takes hours per search and has to be repeated every few weeks as new trials open. Clifton does that work in seconds.
 
@@ -20,7 +20,7 @@ It was built because searching ClinicalTrials.gov manually — filtering, readin
 
 ## Features
 
-- **AI-enhanced matching** — Google Gemini normalizes your condition, expands synonyms, and scores each trial for relevance, comorbidity conflicts, medication conflicts, dealbreakers, and must-haves
+- **AI-enhanced matching** — AI normalizes your condition, expands synonyms, and scores each trial for relevance, comorbidity conflicts, medication conflicts, dealbreakers, and must-haves
 - **Plain-English summaries** — Clifton rewrites each trial's description in patient-friendly language
 - **"Why it might work"** — AI hypothesis drawing on published research and prior trials for each treatment
 - **Profile-based ranking** — enter age, sex, comorbidities, current medications, and preferences once; the app scores every trial against that profile
@@ -43,7 +43,7 @@ It was built because searching ClinicalTrials.gov manually — filtering, readin
 | Framework | Next.js 15 (App Router) |
 | UI components | shadcn/ui v4 (base-ui) |
 | Styling | Tailwind CSS v4 |
-| AI | Google Gemini 2.5 Flash Lite |
+| AI | Best available free model, chosen automatically (OpenRouter + Google Gemini) |
 | Data source | ClinicalTrials.gov v2 REST API (free, no auth) |
 | Geocoding | zippopotam.us (free, no auth) |
 | Storage | Browser `localStorage` only |
@@ -57,7 +57,7 @@ It was built because searching ClinicalTrials.gov manually — filtering, readin
 
 - Node.js 18+
 - npm / pnpm / yarn / bun
-- Google AI API key (free tier available at [aistudio.google.com](https://aistudio.google.com))
+- An [OpenRouter](https://openrouter.ai/keys) API key, a [Google AI](https://aistudio.google.com) API key, or both (both have free tiers)
 
 ### Run locally
 
@@ -70,8 +70,11 @@ npm install
 Create a `.env.local` file:
 
 ```
+OPENROUTER_API_KEY=your_key_here
 GOOGLE_AI_API_KEY=your_key_here
 ```
+
+Use a Google key from a project **without billing enabled**. Google does not report which models are free, so a billed key could be charged.
 
 Then:
 
@@ -81,7 +84,7 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-AI features require the API key. Without it the app falls back to deterministic ranking.
+AI features require at least one key. Without one, the app falls back to deterministic ranking.
 
 ### Build for production
 
@@ -94,7 +97,9 @@ npm start
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/notwopr/clifton)
 
-Add `GOOGLE_AI_API_KEY` as an environment variable in your Vercel project settings before deploying.
+To keep a history of model changes on `/model`, connect a **private** Vercel Blob store to the project. This is optional.
+
+Add `OPENROUTER_API_KEY` and `GOOGLE_AI_API_KEY` as environment variables in your Vercel project settings before deploying.
 
 ---
 
@@ -106,7 +111,9 @@ src/
     page.tsx              # Landing page
     search/page.tsx       # Main search + results page (client)
     api/trials/route.ts   # Edge route — proxies ClinicalTrials.gov
-    api/ai/route.ts       # Edge route — Gemini AI (enrich-query, score-trials)
+    api/ai/route.ts       # AI requests with model fallback (enrich-query, score-trials)
+    api/model/route.ts    # Cached ranking of free AI models, refreshed every 3 days
+    model/page.tsx        # Explains the current model choice and its history
     globals.css           # Tailwind v4 theme + color variables
     layout.tsx            # Root layout with header
   components/
@@ -131,9 +138,9 @@ public/
 
 1. User fills in profile (saved to `localStorage` on every change)
 2. On search: check 24h results cache — if profile unchanged and cache fresh, return immediately
-3. Otherwise: zip → lat/lon via zippopotam.us; Gemini normalizes condition + expands synonyms
+3. Otherwise: zip → lat/lon via zippopotam.us; AI normalizes condition + expands synonyms
 4. Fetch up to 500 recruiting interventional trials via `/api/trials`
-5. All trials batched in parallel to Gemini for AI scoring (relevance, conflicts, summaries, hypotheses)
+5. All trials batched in parallel to the AI for AI scoring (relevance, conflicts, summaries, hypotheses)
 6. Each study scored across three dimensions; AI scores boost (never reduce) deterministic scores
 7. Dealbreakers collapse composite score to 0 but keep trial visible
 8. Results sorted: non-dealbreakers by composite score desc, then dealbreakers by eligibility score desc
@@ -144,7 +151,7 @@ public/
 ## Privacy
 
 - Profile data and results are stored only in your browser's `localStorage`
-- Health data (age, conditions, medications, comorbidities) is sent to Google Gemini AI for scoring — **no names or personally identifying information**
+- Health data (age, conditions, medications, comorbidities) is sent to a third-party AI provider (Google, or a model host via OpenRouter) for scoring — **no names or personally identifying information**. Free providers may retain it or train on it
 - The only other outbound requests are to ClinicalTrials.gov and zippopotam.us
 - No analytics, no cookies, no tracking of any kind
 

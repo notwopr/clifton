@@ -108,7 +108,7 @@ export default function Home() {
               {
                 icon: <Sparkles className="h-5 w-5" />,
                 title: "AI-powered matching",
-                desc: "Gemini AI normalizes condition spelling, understands synonyms and abbreviations, semantically detects conflicts with your comorbidities and medications, and generates plain-English summaries for every trial.",
+                desc: "AI normalizes condition spelling, understands synonyms and abbreviations, semantically detects conflicts with your comorbidities and medications, and generates plain-English summaries for every trial.",
               },
               {
                 icon: <Brain className="h-5 w-5" />,
@@ -128,7 +128,7 @@ export default function Home() {
               {
                 icon: <Shield className="h-5 w-5" />,
                 title: "Private and transparent",
-                desc: "Your profile is saved only in your browser — no tracking, no emails, nothing stored on our servers. When you search, anonymized health data (no names) is sent to Google Gemini AI to improve matching. Clifton is fully open source so you can verify exactly what it does.",
+                desc: "Your profile is saved only in your browser — no tracking, no emails, nothing stored on our servers. When you search, anonymized health data (no names) is sent to a third-party AI provider to improve matching. Clifton is fully open source so you can verify exactly what it does.",
               },
               {
                 icon: <Share2 className="h-5 w-5" />,
@@ -181,6 +181,8 @@ export default function Home() {
           <Link href="/terms" className="hover:text-foreground transition-colors">Terms &amp; Disclaimer</Link>
           <span>·</span>
           <Link href="/privacy" className="hover:text-foreground transition-colors">Privacy Policy</Link>
+          <span>·</span>
+          <Link href="/model" className="hover:text-foreground transition-colors">AI Model</Link>
           <span>·</span>
           <a href="https://github.com/notwopr/clifton" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">
             Open source (MIT)
