@@ -31,7 +31,7 @@ export default function Home() {
           {/* Text */}
           <div className="flex flex-col gap-5 text-center sm:text-left">
             <Badge variant="outline" className="text-sm px-3 py-1 self-center sm:self-start">
-              Always free · Fully open source · No tracking
+              Always free · Fully open source · No account needed
             </Badge>
 
             <div>
@@ -128,7 +128,7 @@ export default function Home() {
               {
                 icon: <Shield className="h-5 w-5" />,
                 title: "Private and transparent",
-                desc: "Your profile is saved only in your browser — no tracking, no emails, nothing stored on our servers. When you search, anonymized health data (no names) is sent to a third-party AI provider to improve matching. Clifton is fully open source so you can verify exactly what it does.",
+                desc: "Your profile is saved only in your browser — no account, no emails, and no copy kept on our servers. When you search, the health details you entered are sent to third-party AI providers, which may keep them. Clifton is fully open source so you can verify exactly what it does.",
               },
               {
                 icon: <Share2 className="h-5 w-5" />,

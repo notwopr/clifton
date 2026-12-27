@@ -394,7 +394,7 @@ export default function SearchPage() {
           )}
 
           <p className="text-xs text-muted-foreground/60 text-center px-2">
-            Health data you enter (age, conditions, medications) is sent to a third-party AI provider, which may retain it, to improve matching accuracy.
+            Health data you enter (age, conditions, medications) is sent to third-party AI providers, which may keep it and use it to improve their products.
             Do not include names or any personally identifying information.
             AI can make mistakes — always verify results with your doctor or trial coordinator.
           </p>

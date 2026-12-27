@@ -30,7 +30,7 @@ It was built because searching ClinicalTrials.gov manually — filtering, readin
 - **New trial detection** — on each re-search, trials that weren't present last time are highlighted with a NEW badge
 - **24-hour results cache** — results are cached locally; re-searching within 24h with an unchanged profile returns instantly without hitting the API
 - **Export** — star your top trials, then export as PDF (print), `.txt`, CSV, or copy to clipboard
-- **Fully private** — your profile never leaves your browser; no account, no tracking, no server-side storage
+- **No account** — your profile is saved in your browser, not on a server; the health details in it are sent to AI providers when you search
 - **Dark / light mode** — toggle in the top-right corner; preference is saved locally
 - **Free and open source** — MIT license
 
@@ -151,9 +151,10 @@ public/
 ## Privacy
 
 - Profile data and results are stored only in your browser's `localStorage`
-- Health data (age, conditions, medications, comorbidities) is sent to a third-party AI provider (Google, or a model host via OpenRouter) for scoring — **no names or personally identifying information**. Free providers may retain it or train on it
-- The only other outbound requests are to ClinicalTrials.gov and zippopotam.us
-- No analytics, no cookies, no tracking of any kind
+- Health data (age, conditions, medications, comorbidities) is sent to a third-party AI provider (Google, or a model host via OpenRouter) for scoring — Clifton does not ask for names or contact details. Free providers may retain it or train on it
+- Search terms go to ClinicalTrials.gov, and the ZIP code goes to zippopotam.us
+- Vercel Web Analytics and Speed Insights measure visits and page speed; they do not receive the profile
+- Clifton sets no cookies
 
 ---
 

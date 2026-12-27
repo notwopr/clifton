@@ -14,24 +14,37 @@ export default function PrivacyPage() {
           ← Back to Clifton
         </Link>
         <h1 className="text-2xl font-bold mt-4 mb-1">Privacy Policy</h1>
-        <p className="text-muted-foreground text-xs">Last updated: March 2026</p>
+        <p className="text-muted-foreground text-xs">Last updated: December 26, 2026</p>
       </div>
 
       <div className="p-4 rounded-lg border border-green-200 bg-green-50 dark:border-green-900 dark:bg-green-900/20 text-green-900 dark:text-green-200 font-medium">
-        Short version: <strong>Clifton does not collect or store your data.</strong> Your
-        profile is saved only in your own browser and is never sent to us. When you run a
-        search, anonymized health information (condition, age, medical history) is sent to
-        a third-party AI provider to improve matching quality. No names or identifying
-        information are included. See details below.
+        Short version: <strong>Clifton has no accounts and does not keep a copy of your profile.</strong>{" "}
+        It is saved in your own browser. When you run a search, the health details you entered
+        pass through Clifton&apos;s server to outside AI companies, which may keep them and use
+        them to improve their products. Clifton does not ask for your name, so please do not
+        enter it or anything else that identifies you.
       </div>
 
       <section className="space-y-2">
         <h2 className="font-semibold text-base">What we collect</h2>
         <p className="text-muted-foreground">
-          Clifton has no database, no user accounts, and no server that stores your
-          information. There are no analytics trackers, no advertising cookies, and no
-          third-party tracking scripts of any kind. However, when you run a search,
-          portions of your profile are transmitted to a third-party AI provider (see below).
+          Clifton has no user accounts and does not store your profile or search results on a
+          server. It has no advertising and does not sell your information. When you run a
+          search, parts of your profile are sent to outside services (see below).
+        </p>
+        <p className="text-muted-foreground">
+          Clifton uses Vercel Web Analytics and Speed Insights to count visits and measure how fast
+          pages load. These record details such as the page visited, the site you came from, your
+          approximate location, and your browser and device type. They do not receive your
+          profile. Vercel says this data is not tied to your identity or IP address.{" "}
+          <a
+            href="https://vercel.com/docs/analytics/privacy-policy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline"
+          >
+            Vercel Analytics privacy →
+          </a>
         </p>
       </section>
 
@@ -41,30 +54,49 @@ export default function PrivacyPage() {
           The profile you build — including condition, age, sex, medical history, medications,
           and preferences — is saved only in your browser&apos;s{" "}
           <code className="text-xs font-mono bg-muted px-1 py-0.5 rounded">localStorage</code>.
-          It never leaves your device unless you explicitly export it. Clearing your browser
-          data will delete it.
+          Recent search results are saved there too. This information leaves your device only
+          when you run a search, as described below, or when you export or share it yourself.
+          Clearing your browser data deletes it. Anyone who uses the same browser may be able to
+          see it.
         </p>
       </section>
 
       <section className="space-y-2">
         <h2 className="font-semibold text-base">Third-party services contacted</h2>
         <p className="text-muted-foreground">
-          When you run a search, Clifton makes external requests on your behalf:
+          When you run a search, information is sent to these services:
         </p>
         <ul className="list-disc list-inside space-y-2 text-muted-foreground pl-2">
           <li>
             <strong>Third-party AI provider</strong> — to improve search quality and generate trial
             summaries, the following profile fields are sent to an external AI API:
             condition, age, sex, comorbidities, current medications, recent procedures, free-text
-            notes, and preferences (dealbreakers / must-haves). <strong>No name, contact
-            information, or other identifying details are included.</strong> You use this feature
-            at your own risk. Do not enter information that could identify you (full name, address,
+            notes, and preferences (dealbreakers / must-haves). <strong>Clifton does not ask for
+            your name or contact information, but anything you type into these fields is sent as
+            written.</strong> Do not enter information that could identify you (full name, address,
             insurance ID, etc.). Clifton automatically chooses among free AI models from different
             companies, so the provider can change between searches, and one search may use more
             than one. Requests go either to Google or through OpenRouter, which passes them to the
-            company running the model. Free AI services may keep what they receive and use it to
-            improve or train their models, in accordance with their own terms. The{" "}
-            <a href="/model" className="underline">AI Model</a> page shows the current first choice.
+            company running the model. Clifton uses free AI services. Google says it uses content sent
+            to its free service to improve its products, and that human reviewers may read it.
+            Other providers have their own terms. The{" "}
+            <a href="/model" className="underline">AI Model</a> page shows the current first choice.{" "}
+            <a
+              href="https://ai.google.dev/gemini-api/terms"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline"
+            >
+              Google Gemini API terms →
+            </a>{" "}
+            <a
+              href="https://openrouter.ai/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline"
+            >
+              OpenRouter Privacy Policy →
+            </a>
           </li>
           <li>
             <strong>ClinicalTrials.gov</strong> — your condition name and any additional keywords
@@ -80,9 +112,9 @@ export default function PrivacyPage() {
             </a>
           </li>
           <li>
-            <strong>Zippopotam.us</strong> — if you enter a ZIP code, it is sent to this free
-            geocoding service to calculate distances to trial sites. No other information is
-            included.{" "}
+            <strong>Zippopotam.us</strong> — if you enter a ZIP code, your browser sends it and your country
+            directly to this free service to calculate distances to trial sites. Like any website
+            you contact, it can see your IP address. No health information is included.{" "}
             <a
               href="https://www.zippopotam.us"
               target="_blank"
@@ -94,9 +126,10 @@ export default function PrivacyPage() {
           </li>
         </ul>
         <p className="text-muted-foreground">
-          All requests are proxied through a Vercel edge function to allow caching and to avoid
-          exposing raw API URLs client-side. Vercel may log request metadata (IP address,
-          timestamp) in accordance with their own privacy policy.{" "}
+          Requests to the AI providers and ClinicalTrials.gov pass through Clifton&apos;s server,
+          which is hosted by Vercel. Vercel may log technical details such as your IP address, the
+          time, and the address requested, which for a trial search includes your condition and
+          search terms.{" "}
           <a
             href="https://vercel.com/legal/privacy-policy"
             target="_blank"
@@ -109,10 +142,25 @@ export default function PrivacyPage() {
       </section>
 
       <section className="space-y-2">
+        <h2 className="font-semibold text-base">Health privacy laws</h2>
+        <p className="text-muted-foreground">
+          Clifton is not a healthcare provider or insurer. Laws that protect your medical records,
+          such as HIPAA in the United States, may not apply to what you enter here.
+        </p>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="font-semibold text-base">Age</h2>
+        <p className="text-muted-foreground">
+          Clifton is intended for adults aged 18 or older.
+        </p>
+      </section>
+
+      <section className="space-y-2">
         <h2 className="font-semibold text-base">Cookies</h2>
         <p className="text-muted-foreground">
-          Clifton does not set any cookies. Your theme preference (light/dark) and trial
-          search snapshots are stored in{" "}
+          Clifton does not set any cookies. Your display preferences, profile, and
+          search results are stored in{" "}
           <code className="text-xs font-mono bg-muted px-1 py-0.5 rounded">localStorage</code>,
           not cookies.
         </p>
@@ -137,13 +185,15 @@ export default function PrivacyPage() {
       <section className="space-y-2">
         <h2 className="font-semibold text-base">Changes to this policy</h2>
         <p className="text-muted-foreground">
-          If we ever change how data is handled, we will update this page and note the date.
-          Given the zero-collection architecture, changes are unlikely.
+          If the way data is handled changes, we will update this page and its date. In December
+          2026 we corrected this page to disclose the visit and speed measurement described above,
+          which earlier versions wrongly said Clifton did not use. We also added details about how
+          AI providers may use what you enter.
         </p>
       </section>
 
       <div className="pt-4 border-t text-xs text-muted-foreground">
-        Questions? Open an issue on{" "}
+        Questions? Issues on GitHub are public, so do not include health or personal details. Open one on{" "}
         <a
           href="https://github.com/notwopr/clifton"
           target="_blank"

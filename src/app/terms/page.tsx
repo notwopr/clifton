@@ -14,7 +14,7 @@ export default function TermsPage() {
           ← Back to Clifton
         </Link>
         <h1 className="text-2xl font-bold mt-4 mb-1">Terms & Disclaimer</h1>
-        <p className="text-muted-foreground text-xs">Last updated: March 2026</p>
+        <p className="text-muted-foreground text-xs">Last updated: December 26, 2026</p>
       </div>
 
       <div className="p-4 rounded-lg border border-amber-200 bg-amber-50 dark:border-amber-900 dark:bg-amber-900/20 text-amber-900 dark:text-amber-200 font-medium">
@@ -38,12 +38,21 @@ export default function TermsPage() {
       </section>
 
       <section className="space-y-2">
+        <h2 className="font-semibold text-base">Who can use Clifton</h2>
+        <p className="text-muted-foreground">
+          Clifton is intended for adults aged 18 or older. If you enter information about someone
+          else, make sure you have their permission or the authority to act for them. Do not enter
+          names or other details that identify anyone.
+        </p>
+      </section>
+
+      <section className="space-y-2">
         <h2 className="font-semibold text-base">Not medical advice</h2>
         <p className="text-muted-foreground">
           Nothing on Clifton — including trial rankings, eligibility estimates, scoring, or
-          any other output — constitutes medical advice. The eligibility scoring is a heuristic
-          based on keyword matching and simplified rules; it will not catch every inclusion or
-          exclusion criterion in a trial protocol. Only a qualified physician or clinical
+          any other output — constitutes medical advice. The eligibility scoring combines
+          AI analysis with keyword matching and simplified rules. The AI sees only a shortened
+          version of each trial&apos;s criteria, so important requirements can be missed. Only a qualified physician or clinical
           investigator can determine whether a specific patient is eligible for a specific trial.
         </p>
       </section>
@@ -56,8 +65,22 @@ export default function TermsPage() {
           omissions, or hallucinations. The &ldquo;Why it might work&rdquo; hypothesis draws on
           information beyond ClinicalTrials.gov (including published research and prior trial
           data) and may not accurately represent the trial&apos;s actual mechanism or outcomes.
-          All AI-generated content must be independently verified with a qualified healthcare
+          The model can change at any time, more than one may be used for a single search, and
+          results may differ between searches. The accuracy scores on the{" "}
+          <Link href="/model" className="underline">AI Model</Link> page come from a small sample
+          test and do not guarantee accurate results. If no AI model is available, Clifton ranks
+          trials with its basic rules only. All AI-generated content must be independently verified with a qualified healthcare
           provider, the trial sponsor, or the trial coordinator before making any decisions.
+        </p>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="font-semibold text-base">Your information</h2>
+        <p className="text-muted-foreground">
+          Running a search sends the health details you entered to outside AI providers, which may
+          keep and use them under their own terms. The{" "}
+          <Link href="/privacy" className="underline">Privacy Policy</Link> explains what is sent
+          and where.
         </p>
       </section>
 
@@ -75,7 +98,7 @@ export default function TermsPage() {
         <h2 className="font-semibold text-base">No affiliation</h2>
         <p className="text-muted-foreground">
           Clifton is an independent project. It is not affiliated with, endorsed by, or
-          connected to ClinicalTrials.gov, the U.S. National Library of Medicine, the National
+          connected to ClinicalTrials.gov, Google, OpenRouter, Vercel, the U.S. National Library of Medicine, the National
           Institutes of Health, the U.S. Food and Drug Administration, any hospital, any
           pharmaceutical company, or any clinical research organization.
         </p>
@@ -84,7 +107,7 @@ export default function TermsPage() {
       <section className="space-y-2">
         <h2 className="font-semibold text-base">Limitation of liability</h2>
         <p className="text-muted-foreground">
-          Clifton is provided "as is" without warranty of any kind, express or implied.
+          Clifton is provided &ldquo;as is&rdquo; without warranty of any kind, express or implied.
           To the maximum extent permitted by applicable law, the creator of Clifton shall
           not be liable for any direct, indirect, incidental, special, or consequential damages
           arising from your use of — or inability to use — this tool, including but not limited
@@ -122,7 +145,7 @@ export default function TermsPage() {
       </section>
 
       <div className="pt-4 border-t text-xs text-muted-foreground">
-        Questions? Open an issue on{" "}
+        Questions? Issues on GitHub are public, so do not include health or personal details. Open one on{" "}
         <a
           href="https://github.com/notwopr/clifton"
           target="_blank"

@@ -18,7 +18,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Clifton — Find & Rank Clinical Trials",
   description:
-    "Enter a patient profile and instantly get a ranked list of recruiting clinical trials matched to your eligibility and preferences. Free, open source, and no tracking.",
+    "Enter a patient profile and instantly get a ranked list of recruiting clinical trials matched to your eligibility and preferences. Free, open source, and no account needed.",
 };
 
 export default function RootLayout({
